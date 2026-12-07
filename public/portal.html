@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>School Portal | Northstar Academy</title>
+  <link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/css/portal.css">
+  <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js" defer></script>
+  <script src="/vendor/chart.js/chart.umd.min.js" defer></script>
+  <script src="/js/portal.js" defer></script>
+</head>
+<body class="portal-loading">
+  <div id="loadingState" class="loading-screen"><span class="spinner-border text-primary" aria-hidden="true"></span><strong>Connecting to your school portal…</strong></div>
+  <div id="portalApp" class="portal-layout d-none">
+    <aside class="portal-sidebar" id="portalSidebar">
+      <a class="portal-brand" href="/"><span class="brand-icon"><i class="bi bi-mortarboard-fill"></i></span><span><strong id="portalSchoolName">Northstar Academy</strong><small>School portal</small></span></a>
+      <div class="portal-user"><span class="user-avatar" id="userAvatar">NA</span><span><strong id="userName">School user</strong><small id="userRole">Portal</small></span></div>
+      <nav id="portalNav" class="portal-nav" aria-label="Portal sections"></nav>
+      <div class="sidebar-bottom"><a href="/" class="side-home"><i class="bi bi-globe2"></i> Public school website</a><button type="button" class="side-logout" id="logoutButton"><i class="bi bi-box-arrow-left"></i> Sign out</button></div>
+    </aside>
+    <div id="sidebarShade" class="sidebar-shade"></div>
+    <main class="portal-main">
+      <header class="portal-topbar">
+        <button type="button" class="btn btn-light d-lg-none" id="sidebarToggle" aria-label="Open navigation"><i class="bi bi-list"></i></button>
+        <div><div class="portal-crumb">School workspace / <strong id="pageTitle">Overview</strong></div><h1 id="pageHeading">Overview</h1></div>
+        <div class="topbar-actions"><span class="today-label" id="todayLabel"></span><button class="btn btn-outline-secondary btn-sm" id="changePasswordButton"><i class="bi bi-key me-1"></i>Change password</button></div>
+      </header>
+      <section id="portalContent" class="portal-content" aria-live="polite"></section>
+    </main>
+  </div>
+  <div class="modal fade" id="actionModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h2 class="modal-title fs-5" id="actionModalTitle">Record details</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div><form id="actionForm"><div class="modal-body" id="actionModalBody"></div><div class="modal-footer" id="actionModalFooter"></div></form></div></div>
+  </div>
+  <div class="modal fade" id="passwordModal" tabindex="-1" aria-labelledby="passwordModalTitle" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+    <div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-header"><h2 class="modal-title fs-5" id="passwordModalTitle">Set a new password</h2></div><form id="passwordForm"><div class="modal-body"><p id="passwordModalHelp" class="text-secondary small">Use a unique password with at least 12 characters, including uppercase, lowercase, and a number.</p><div class="mb-3" id="currentPasswordGroup"><label class="form-label" for="currentPassword">Current password</label><input class="form-control" id="currentPassword" name="currentPassword" type="password" autocomplete="current-password"></div><div class="mb-3"><label class="form-label" for="newPassword">New password</label><input class="form-control" id="newPassword" name="newPassword" type="password" minlength="12" maxlength="128" autocomplete="new-password" required></div><div id="passwordError" class="small text-danger"></div></div><div class="modal-footer"><button id="cancelPassword" type="button" class="btn btn-light d-none" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-primary">Update password</button></div></form></div></div>
+  </div>
+  <div class="toast-container position-fixed bottom-0 end-0 p-3"><div id="portalToast" class="toast" role="status" aria-live="polite" aria-atomic="true"><div class="toast-body"></div></div></div>
+</body>
+</html>

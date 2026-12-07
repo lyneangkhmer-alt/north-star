@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>Northstar Academy | School management</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 19V8.5L12 4l8 4.5V19M8 19v-6h8v6M3 19h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 9h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+        <div><div class="brand-name">Northstar Academy</div><div class="brand-caption">School administration</div></div>
+      </div>
+      <div class="nav-label">Workspace</div>
+      <nav class="nav-list" aria-label="Main navigation">
+        <button class="nav-link active" data-page="dashboard"><span class="nav-icon">⌂</span>Dashboard</button>
+        <button class="nav-link" data-page="students"><span class="nav-icon">♙</span>Students <span class="nav-count" id="studentNavCount">200</span></button>
+        <button class="nav-link" data-page="teachers"><span class="nav-icon">♟</span>Teachers <span class="nav-count" id="teacherNavCount">0</span></button>
+        <button class="nav-link" data-page="income"><span class="nav-icon">↙</span>Income</button>
+        <button class="nav-link" data-page="expenses"><span class="nav-icon">↗</span>Expenses</button>
+        <button class="nav-link" data-page="monthly"><span class="nav-icon">◷</span>Monthly check</button>
+        <button class="nav-link" data-page="reports"><span class="nav-icon">▤</span>Financial reports</button>
+      </nav>
+      <div class="nav-label" style="margin-top:22px">Administration</div>
+      <nav class="nav-list" aria-label="Administration">
+        <button class="nav-link" data-page="settings"><span class="nav-icon">⚙</span>School settings</button>
+      </nav>
+      <div class="side-bottom">
+        <div class="school-card"><strong>Academic year 2025–26</strong><span>Term 2 · 200 enrolled students</span></div>
+        <div class="demo-note">Local workspace · Records are stored in this browser and the local SQLite database when launched with the server.</div>
+      </div>
+    </aside>
+    <div class="mobile-shade" id="mobileShade"></div>
+    <main class="main">
+      <header class="topbar">
+        <div class="top-left">
+          <button class="btn mobile-menu" id="menuToggle" aria-label="Open navigation">☰</button>
+          <div class="crumb"><span>Workspace</span> &nbsp;/&nbsp; <strong id="breadcrumb">Overview</strong></div>
+        </div>
+        <div class="top-actions">
+          <select class="period-select" id="dashboardPeriod" aria-label="Dashboard reporting period">
+            <option value="month">This month</option><option value="year">This year</option>
+          </select>
+          <div class="divider"></div>
+          <div class="profile"><div class="avatar">AD</div><div><div class="profile-name">School Admin</div><div class="profile-role">Administrator</div></div></div>
+        </div>
+      </header>
+      <div class="content" id="content"></div>
+    </main>
+  </div>
+  <div class="modal-backdrop" id="modalBackdrop" role="presentation">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head"><h2 id="modalTitle">Add record</h2><button class="modal-close" id="modalClose" aria-label="Close dialog">×</button></div>
+      <form class="modal-body" id="recordForm"></form>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="main.js" defer></script>
+</body>
+</html>

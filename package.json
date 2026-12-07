@@ -1,0 +1,29 @@
+{
+  "name": "northstar-private-school-system",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Full-stack school admissions, learning, and finance management",
+  "engines": {
+    "node": ">=20.11.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "db:setup": "node scripts/init-db.js",
+    "admin:create": "node scripts/create-admin.js",
+    "demo:users": "node scripts/create-demo-users.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "bootstrap": "^5.3.8",
+    "bootstrap-icons": "^1.13.1",
+    "chart.js": "^4.5.1",
+    "dotenv": "^16.6.1",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.2.1",
+    "express-session": "^1.18.2",
+    "helmet": "^8.1.0",
+    "mysql2": "^3.15.3",
+    "multer": "^2.0.2"
+  }
+}
